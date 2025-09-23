@@ -1,1 +1,75 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="Content-Language" content="th">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>สั่งอาหารออนไลน์</title>
+  <style>
+    body { font-family: sans-serif; text-align: center; margin: 20px; }
+    h1 { color: #d9534f; }
+    .product { display: inline-block; margin: 20px; padding: 10px; border: 1px solid #ccc; border-radius: 10px; width: 250px; }
+    .product img { width: 100%; border-radius: 10px; }
+    .product select, .product button { margin-top: 10px; padding: 5px; }
+    iframe { margin-top: 30px; border: none; border-radius: 10px; }
+  </style>
+  <script>
+    function order(product, qty) {
+      if (qty == 0) { alert("กรุณาเลือกจำนวน"); return; }
+      const message = `สั่งซื้อ: ${product}, จำนวน: ${qty}`;
+      // LINE
+      const lineUrl = "https://line.me/ti/p/QRKOODISI"; 
+      // โทรศัพท์
+      const phone = "tel:+66812345678"; 
+      alert(message + "\\nระบบจะส่งไปที่ LINE หรือโทรศัพท์");
+      window.open(lineUrl, "_blank");
+    }
+  </script>
+</head>
+<body>
+  <h1>สั่งอาหารออนไลน์</h1>
+  <p>เลือกแพ็กเกจที่ต้องการ และกดสั่งซื้อ</p>
 
+  <div class="product">
+    <img src="paketti1.jpg" alt="แพ็กเกจ 1">
+    <h3>แพ็กเกจ 1</h3>
+    <select id="qty1">
+      <option value="0">เลือกจำนวน</option>
+      <option value="1">1</option>
+      <option value="2">2</option>
+      <option value="3">3</option>
+    </select>
+    <button onclick="order('แพ็กเกจ 1', document.getElementById('qty1').value)">สั่งซื้อ</button>
+  </div>
+
+  <div class="product">
+    <img src="paketti2.jpg" alt="แพ็กเกจ 2">
+    <h3>แพ็กเกจ 2</h3>
+    <select id="qty2">
+      <option value="0">เลือกจำนวน</option>
+      <option value="1">1</option>
+      <option value="2">2</option>
+      <option value="3">3</option>
+    </select>
+    <button onclick="order('แพ็กเกจ 2', document.getElementById('qty2').value)">สั่งซื้อ</button>
+  </div>
+
+  <div class="product">
+    <img src="paketti3.jpg" alt="แพ็กเกจ 3">
+    <h3>แพ็กเกจ 3</h3>
+    <select id="qty3">
+      <option value="0">เลือกจำนวน</option>
+      <option value="1">1</option>
+      <option value="2">2</option>
+      <option value="3">3</option>
+    </select>
+    <button onclick="order('แพ็กเกจ 3', document.getElementById('qty3').value)">สั่งซื้อ</button>
+  </div>
+
+  <h2>พื้นที่จัดส่ง (3 กม. จากจุดเริ่มต้น)</h2>
+  <iframe 
+    src="https://www.google.com/maps?q=13.635889,100.415806&z=15&output=embed" 
+    width="600" height="450">
+  </iframe>
+</body>
+</html>
